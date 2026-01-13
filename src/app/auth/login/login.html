@@ -1,0 +1,20 @@
+<div class="loginContainer">
+    <h1>Вход в систему</h1>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="formField">
+            <input id="email" type="email" formControlName="email" placeholder="Введите email">
+            <div>
+                <small *ngIf="loginForm.get('email')?.hasError('required')">Email обязателен</small>
+                <small *ngIf="loginForm.get('email')?.hasError('email')">Введите корректный email</small>
+            </div>
+        </div>
+        <div class="formField">
+            <input id="password" type="password" formControlName="password" placeholder="Введите пароль">
+            <div>
+                <small *ngIf="loginForm.get('password')?.hasError('required')">Пароль обязателен</small>
+                <small *ngIf="loginForm.get('password')?.hasError('minlength')">Минимум 6 символов</small>
+            </div>
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+</div>
